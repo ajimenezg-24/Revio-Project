@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Revio · Tarjetas NFC y QR</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:#0B0B0C;background:#fff}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;border:0;cursor:pointer}
+input:focus,textarea:focus{outline:none;border-color:#0B0B0C !important;box-shadow:0 0 0 4px rgba(232,192,96,.35)}
+input::placeholder,textarea::placeholder{color:#8A8A92}
+.pill{min-height:44px;padding:0 20px;border-radius:999px;font:600 15px 'Manrope',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width:100%;background:#fff">
+  <header style="max-width:1600px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <img src="./assets/add49fa4e8a741ed91c12ad9d2b90676.png" alt="Revio" style="height:72px;width:auto">
+    <nav style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-weight:600;font-size:15px">
+      <a href="#como">{{t.nav_how}}</a>
+      <a href="#tarjetas">{{t.nav_cards}}</a>
+      <a href="Suscripciones.dc.html">{{t.nav_services}}</a>
+      <a href="#contacto" class="btn" style="background:#0B0B0C;color:#fff;min-height:44px;padding:0 22px">{{t.nav_contact}}</a>
+      <div style="position:relative">
+        <button onClick="{{ toggleMenu }}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #D9D4C7;background:#fff;font:700 15px 'Manrope',sans-serif;cursor:pointer;color:#0B0B0C">
+          <sc-if value="{{isEs}}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#C60B1E"></rect><rect y="5" width="28" height="10" fill="#FFC400"></rect></svg></span></sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#012169"></rect><path d="M0 0L28 20M28 0L0 20" stroke="#fff" stroke-width="3.4"></path><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.2"></path><path d="M14 0V20M0 10H28" stroke="#fff" stroke-width="5"></path><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3"></path></svg></span></sc-if><sc-if value="{{isCa}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#FCDD09"></rect><rect y="2.22" width="28" height="2.22" fill="#DA121A"></rect><rect y="6.67" width="28" height="2.22" fill="#DA121A"></rect><rect y="11.11" width="28" height="2.22" fill="#DA121A"></rect><rect y="15.56" width="28" height="2.22" fill="#DA121A"></rect></svg></span></sc-if>
+          <span>{{t.lang_name}}</span>
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg>
+        </button>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:0;top:54px;z-index:60;background:#fff;border:2px solid #0B0B0C;border-radius:20px;padding:8px;min-width:200px;box-shadow:0 18px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px">
+          <button onClick="{{ pickEs }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;font:700 15px 'Manrope',sans-serif;cursor:pointer;text-align:left;color:#0B0B0C;{{ stEs }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#C60B1E"></rect><rect y="5" width="28" height="10" fill="#FFC400"></rect></svg></span><span>Español</span></button>
+          <button onClick="{{ pickEn }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;font:700 15px 'Manrope',sans-serif;cursor:pointer;text-align:left;color:#0B0B0C;{{ stEn }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#012169"></rect><path d="M0 0L28 20M28 0L0 20" stroke="#fff" stroke-width="3.4"></path><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.2"></path><path d="M14 0V20M0 10H28" stroke="#fff" stroke-width="5"></path><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3"></path></svg></span><span>English</span></button>
+          <button onClick="{{ pickCa }}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;font:700 15px 'Manrope',sans-serif;cursor:pointer;text-align:left;color:#0B0B0C;{{ stCa }}"><span style="display:inline-block;width:28px;height:20px;flex:0 0 28px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)"><svg width="28" height="20" viewBox="0 0 28 20" style="display:block" aria-hidden="true"><rect width="28" height="20" fill="#FCDD09"></rect><rect y="2.22" width="28" height="2.22" fill="#DA121A"></rect><rect y="6.67" width="28" height="2.22" fill="#DA121A"></rect><rect y="11.11" width="28" height="2.22" fill="#DA121A"></rect><rect y="15.56" width="28" height="2.22" fill="#DA121A"></rect></svg></span><span>Català</span></button>
+        </div></sc-if>
+      </div>
+    </nav>
+  </header>
+
+  <section style="max-width:1600px;margin:0 auto;padding:56px 32px 88px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0">
+      <p style="margin:0 0 16px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9A7620">{{t.h_eyebrow}}</p>
+      <h1 style="margin:0 0 24px;font-size:52px;line-height:1.05;font-weight:800;letter-spacing:-.02em">{{t.h_title}}</h1>
+      <p style="margin:0 0 36px;font-size:19px;line-height:1.6;color:#44444A;max-width:520px">{{t.h_p}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#tarjetas" class="btn" style="background:#0B0B0C;color:#fff">{{t.h_btn1}}</a>
+        <a href="#como" class="btn" style="background:#fff;color:#0B0B0C;border:2px solid #0B0B0C">{{t.nav_how}}</a>
+      </div>
+    </div>
+    <div style="flex:1 1 884px;max-width:884px;min-width:0;margin-left:auto;display:flex;justify-content:flex-end;align-items:center;gap:20px">
+      <img src="./assets/bbc5040c8930524ab1a19c7b44a5db61.jpg" alt="Tarjeta negra Revio" style="width:calc(50% - 10px);aspect-ratio:1200/896;object-fit:cover;border-radius:20px;display:block;box-shadow:0 16px 36px rgba(0,0,0,.16)">
+      <img src="./assets/fc3218c6e429f37fc2fd80de99fba2e2.png" alt="Tarjeta blanca Revio" style="width:calc(50% - 10px);aspect-ratio:1200/896;object-fit:cover;border-radius:20px;display:block;box-shadow:0 16px 36px rgba(0,0,0,.16)">
+    </div>
+  </section>
+
+  <section id="tarjetas" style="background:#F4F1EA;padding:88px 32px">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 style="margin:0 0 12px;font-size:42px;font-weight:800;letter-spacing:-.02em">{{t.pick_h2}}</h2>
+      <p style="margin:0 0 40px;font-size:18px;color:#44444A">{{t.pick_p}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+        <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:28px">
+          <div>
+            <p style="margin:0 0 12px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B72">{{t.pick_1}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{products}}" as="p" hint-placeholder-count="2"><button class="pill" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button></sc-for>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 12px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B72">{{t.pick_2}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{colors}}" as="c" hint-placeholder-count="2"><button class="pill" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 12px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B72">{{t.pick_3}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button class="pill" onClick="{{ l.pick }}" style="{{ l.style }}">{{ l.label }}</button></sc-for>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 12px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B72">{{t.pick_4}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{stands}}" as="stn" hint-placeholder-count="2"><button class="pill" onClick="{{ stn.pick }}" style="{{ stn.style }}">{{ stn.label }}</button></sc-for>
+            </div>
+          </div>
+          <div style="border-top:1px solid #D9D4C7;padding-top:24px">
+            <p style="margin:0 0 6px;font-size:22px;font-weight:800">{{summary}}</p>
+            <p style="margin:0 0 20px;font-size:16px;color:#44444A;line-height:1.6">{{t.d1}}<br>{{t.d2}}<br>{{t.d3}}</p>
+            <a href="#contacto" class="btn" style="background:#0B0B0C;color:#fff">{{t.d_btn}}</a>
+          </div>
+        </div>
+        <div style="flex:1 1 440px;min-width:0;display:flex;justify-content:center">
+          <div style="position:relative;width:100%;max-width:560px">
+            <img src="{{cardImg}}" alt="{{summary}}" style="width:100%;display:block;border-radius:28px;aspect-ratio:1200/896;object-fit:cover">
+            <div style="position:absolute;left:{{dim.wl}};width:{{dim.ww}};top:{{dim.wt}};height:14px;display:{{dim.d}};align-items:center;border-left:2px solid #0B0B0C;border-right:2px solid #0B0B0C;box-sizing:border-box" aria-hidden="true">
+              <span style="flex:1;height:2px;background:#0B0B0C"></span>
+              <span style="padding:2px 10px;margin:0 6px;background:#fff;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap">6,3 cm</span>
+              <span style="flex:1;height:2px;background:#0B0B0C"></span>
+            </div>
+            <div style="position:absolute;left:{{dim.hl}};top:{{dim.ht}};height:{{dim.hh}};width:14px;display:{{dim.d}};flex-direction:column;align-items:center;border-top:2px solid #0B0B0C;border-bottom:2px solid #0B0B0C;box-sizing:border-box" aria-hidden="true">
+              <span style="flex:1;width:2px;background:#0B0B0C"></span>
+              <span style="padding:10px 2px;margin:6px 0;background:#fff;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)">9,9 cm</span>
+              <span style="flex:1;width:2px;background:#0B0B0C"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" style="max-width:1200px;margin:0 auto;padding:88px 32px">
+    <h2 style="margin:0 0 48px;font-size:42px;font-weight:800;letter-spacing:-.02em">{{t.nav_how}}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+      <div style="border:2px solid #0B0B0C;border-radius:24px;padding:32px">
+        <p style="margin:0 0 16px;font-size:44px;font-weight:800;color:#C9A13B">01</p>
+        <h3 style="margin:0 0 10px;font-size:22px;font-weight:800">{{t.how_1t}}</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#44444A">{{t.how_1p}}</p>
+      </div>
+      <div style="border:2px solid #0B0B0C;border-radius:24px;padding:32px">
+        <p style="margin:0 0 16px;font-size:44px;font-weight:800;color:#C9A13B">02</p>
+        <h3 style="margin:0 0 10px;font-size:22px;font-weight:800">{{t.how_2t}}</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#44444A">{{t.how_2a}}<br>{{t.how_2b}}</p>
+      </div>
+      <div style="border:2px solid #0B0B0C;border-radius:24px;padding:32px">
+        <p style="margin:0 0 16px;font-size:44px;font-weight:800;color:#C9A13B">03</p>
+        <h3 style="margin:0 0 10px;font-size:22px;font-weight:800">{{t.how_3t}}</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#44444A">{{t.how_3p}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="background:#0B0B0C;color:#fff;padding:88px 32px;text-align:center">
+    <h2 style="margin:0 auto 16px;max-width:720px;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.02em">{{t.ct_h2}}</h2>
+    <p style="margin:0 auto 32px;max-width:560px;font-size:18px;line-height:1.6;color:#C9C9CE">{{t.ct_p}} <a href="mailto:revio.contacto.empresa@gmail.com" style="color:#E8C060;font-weight:700;text-decoration:underline">revio.contacto.empresa@gmail.com</a></p>
+    <a href="#formulario" class="btn" style="background:#E8C060;color:#0B0B0C">{{t.ct_btn}}</a>
+  </section>
+
+  <section id="formulario" style="background:#F4F1EA;padding:88px 32px">
+    <div style="max-width:720px;margin:0 auto;background:#fff;border-radius:28px;padding:48px 40px;box-sizing:border-box">
+      <h2 style="margin:0 0 12px;font-size:36px;font-weight:800;letter-spacing:-.02em">{{t.fm_h2}}</h2>
+      <p style="margin:0 0 36px;font-size:17px;line-height:1.6;color:#44444A">{{t.fm_p}}</p>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="nombre" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:#E8C060;color:#0B0B0C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">1</span><span>{{t.fm_name}}</span></label>
+          <span style="font-size:14px;color:#6B6B72">{{t.fm_name_s}}</span>
+          <input id="nombre" type="text" autocomplete="name" placeholder="{{t.fm_name_ph}}" style="min-height:52px;padding:0 18px;border:2px solid #D9D4C7;border-radius:14px;font:500 16px 'Manrope',sans-serif;box-sizing:border-box;width:100%">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="email" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:#E8C060;color:#0B0B0C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">2</span><span>{{t.fm_email}}</span></label>
+          <span style="font-size:14px;color:#6B6B72">{{t.fm_email_s}}</span>
+          <input id="email" type="email" autocomplete="email" placeholder="nombre@correo.com" style="min-height:52px;padding:0 18px;border:2px solid #D9D4C7;border-radius:14px;font:500 16px 'Manrope',sans-serif;box-sizing:border-box;width:100%">
+          <sc-if value="{{orderErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:600;color:#B42318">{{t.cf_err}}</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="direccion" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:#E8C060;color:#0B0B0C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">3</span><span>{{t.fm_addr}}</span></label>
+          <span style="font-size:14px;color:#6B6B72">{{t.fm_addr_s}}</span>
+          <input id="direccion" type="text" autocomplete="street-address" placeholder="{{t.fm_addr_ph}}" style="min-height:52px;padding:0 18px;border:2px solid #D9D4C7;border-radius:14px;font:500 16px 'Manrope',sans-serif;box-sizing:border-box;width:100%">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="negocio" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:#E8C060;color:#0B0B0C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">4</span><span>{{t.fm_biz}}</span></label>
+          <span style="font-size:14px;color:#6B6B72">{{t.fm_biz_s}}</span>
+          <div style="position:relative;display:flex;align-items:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B72" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:18px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input id="negocio" type="search" autocomplete="off" placeholder="{{t.fm_biz_ph}}" style="min-height:52px;padding:0 18px 0 48px;border:2px solid #D9D4C7;border-radius:14px;font:500 16px 'Manrope',sans-serif;box-sizing:border-box;width:100%">
+          </div>
+        </div>
+        <button class="btn" onClick="{{ sendOrder }}" style="background:#0B0B0C;color:#fff;align-self:flex-start">{{t.fm_send}}</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0B0B0C;padding:32px;text-align:center">
+    <p style="margin:0;font-size:14px;color:#9A9AA2">{{t.foot}}</p>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+const TR = {"es": {"nav_how": "Cómo funciona", "nav_cards": "Tarjetas", "nav_services": "Servicios", "nav_contact": "Contactar", "h_eyebrow": "Tarjetas NFC + QR para tu negocio", "h_title": "Más reseñas y más seguidores, con un solo gesto.", "h_p": "Tus clientes acercan el móvil o escanean el QR y llegan directos a tu página de reseñas de Google o a tu perfil de Instagram. Sin buscar, sin escribir, sin fricción.", "h_btn1": "Ver tarjetas", "pick_h2": "Elige tu tarjeta", "pick_p": "Cada modelo está disponible en blanco y negro, y en tres idiomas.", "pick_1": "1 · Para qué", "pick_2": "2 · Color", "pick_3": "3 · Idioma", "pick_4": "4 · Soporte", "p_reviews": "Reseñas de Google", "p_insta": "Seguir en Instagram", "c_black": "Negro", "c_white": "Blanco", "s_no": "Sin soporte", "s_yes": "Con soporte", "n_reviews": "Tarjeta de reseñas Google", "n_insta": "Tarjeta de Instagram", "cn_black": "negra", "cn_white": "blanca", "ss_no": "sin soporte", "ss_yes": "con soporte", "d1": "Chip NFC + código QR con la URL que tú nos indiques.", "d2": "Te la entregamos personalizada y lista para utilizar.", "d3": "Medidas: 6,3 cm de ancho × 9,9 cm de alto.", "d_btn": "Pedir esta tarjeta", "how_1t": "Nos das tu enlace", "how_1p": "La URL de tu ficha de Google o tu perfil de Instagram. Personalizamos el NFC y el QR por ti.", "how_2t": "Colocas la tarjeta", "how_2a": "En el mostrador, la mesa o la caja.", "how_2b": "Tus clientes la ven justo cuando están más satisfechos.", "how_3t": "Acercan el móvil", "how_3p": "Un toque o un escaneo y se abre directamente tu página para dejar la reseña o seguirte.", "ct_h2": "Haz que cada cliente feliz se convierta en una reseña.", "ct_p": "Cuéntanos tu negocio y te preparamos tus tarjetas Revio. Escríbenos a", "ct_btn": "Contactar con Revio", "fm_h2": "Solicita tus tarjetas", "fm_p": "Rellena estos datos y preparamos tus tarjetas Revio.", "fm_addr": "Dirección de envío", "fm_addr_s": "Dónde quieres recibir las tarjetas.", "fm_addr_ph": "Calle, número, código postal, ciudad y país", "fm_biz": "Tu negocio en Google", "fm_biz_s": "Escribe el nombre de tu negocio y selecciónalo en la lista de sugerencias de Google.", "fm_biz_ph": "Buscar mi negocio en Google", "fm_send": "Enviar solicitud", "foot": "© Revio · Tarjetas NFC y QR para reseñas", "sv_eyebrow": "Nuestros servicios", "sv_h1": "Tus reseñas y tu web, siempre al día.", "sv_p": "Convertimos las opiniones de tus clientes en informes claros y nos ocupamos de tu web para que tú te centres en tu negocio.", "r_eye": "01 · Informes", "r_h2": "Informes de las reseñas de tus clientes", "r_p1": "Sabrás qué se dice de ti, qué estás haciendo bien y dónde mejorar.", "r_p2": "Cada plan se adapta al volumen de reseñas de tu negocio.", "tag_ess": "Esencial", "tag_pop": "Más elegido", "tag_full": "Completo", "pl_basic": "Básico", "r1_d": "Para empezar a entender qué opinan tus clientes.", "r2_d": "Seguimiento más cercano para reaccionar a tiempo.", "r3_d": "La visión completa y un plan para mejorar.", "i_month_r": "Informe mensual de tus reseñas", "i_vol": "Adaptado al volumen de reseñas de tu negocio", "i_month": "Informe mensual", "i_quart": "Informe trimestral", "i_week": "Informe semanal", "i_reco": "Recomendaciones personalizadas", "per_month": "/ mes", "more_info": "Quiero más información", "w_eye": "02 · Webs", "w_h2": "Creación y mantenimiento de webs", "w_p": "Tu web creada, alojada y protegida. Sin preocuparte de la parte técnica.", "w_ban_e": "Sin coste de creación", "w_ban_h1": "No pagas por crear tu web.", "w_ban_h2": "Pagas por tenerla siempre perfecta.", "w_ban_p1": "Crear tu web no tiene ningún coste.", "w_ban_p2": "Una única mensualidad incluye tu web totalmente operativa y todo su mantenimiento.", "w1_d": "Tu presencia online, lista y siempre cuidada.", "w2_d": "Una web más completa con mantenimiento incluido.", "wi_host": "Hosting y dominio incluidos", "wi_sec": "Actualizaciones de seguridad", "wi_bk": "Copias de seguridad (backups)", "wi_all": "Todo lo de Web Impulso", "wi_touch": "1 retoque al mes incluido para mantener tu web siempre actualizada", "w1_n": "Sin cambios de contenido o diseño incluidos. Cualquier cambio se presupuesta aparte.", "w2_n": "El retoque mensual cubre ajustes pequeños (textos, imágenes, datos). Si necesitas más, lo presupuestamos por tarifa horaria o precio fijo.", "cta_h2": "¿Quieres saber cuál encaja con tu negocio?", "cta_p": "Escríbenos y te asesoramos sin compromiso.", "cf_email": "Tu email", "cf_msg": "Mensaje (opcional)", "cf_send": "Enviar", "cf_note": "Se abrirá tu aplicación de correo con el mensaje listo para enviar.", "cf_err": "Escribe un email válido.", "lang_name": "Español", "fm_name": "Nombre", "fm_name_s": "¿Cómo te llamas?", "fm_name_ph": "Tu nombre y apellidos", "fm_email": "Email", "fm_email_s": "Para enviarte la confirmación y el seguimiento de tu pedido."}, "en": {"nav_how": "How it works", "nav_cards": "Cards", "nav_services": "Services", "nav_contact": "Contact us", "h_eyebrow": "NFC + QR cards for your business", "h_title": "More reviews and more followers, with a single tap.", "h_p": "Your customers tap their phone or scan the QR code and land straight on your Google reviews page or your Instagram profile. No searching, no typing, no friction.", "h_btn1": "See the cards", "pick_h2": "Choose your card", "pick_p": "Every model comes in black and white, and in three languages.", "pick_1": "1 · What for", "pick_2": "2 · Colour", "pick_3": "3 · Language", "pick_4": "4 · Stand", "p_reviews": "Google reviews", "p_insta": "Follow on Instagram", "c_black": "Black", "c_white": "White", "s_no": "No stand", "s_yes": "With stand", "n_reviews": "Google reviews card", "n_insta": "Instagram card", "cn_black": "black", "cn_white": "white", "ss_no": "no stand", "ss_yes": "with stand", "d1": "NFC chip + QR code with the URL you give us.", "d2": "We deliver it customised and ready to use.", "d3": "Size: 6.3 cm wide × 9.9 cm tall.", "d_btn": "Order this card", "how_1t": "You give us your link", "how_1p": "The URL of your Google listing or Instagram profile. We customise the NFC and QR for you.", "how_2t": "You place the card", "how_2a": "On the counter, the table or at the till.", "how_2b": "Your customers see it just when they're happiest.", "how_3t": "They tap their phone", "how_3p": "One tap or scan and your page opens right away to leave a review or follow you.", "ct_h2": "Turn every happy customer into a review.", "ct_p": "Tell us about your business and we'll prepare your Revio cards. Write to us at", "ct_btn": "Contact Revio", "fm_h2": "Request your cards", "fm_p": "Fill in these details and we'll prepare your Revio cards.", "fm_addr": "Shipping address", "fm_addr_s": "Where you'd like to receive the cards.", "fm_addr_ph": "Street, number, postcode, city and country", "fm_biz": "Your business on Google", "fm_biz_s": "Type your business name and select it from Google's suggestions list.", "fm_biz_ph": "Search for my business on Google", "fm_send": "Send request", "foot": "© Revio · NFC & QR cards for reviews", "sv_eyebrow": "Our services", "sv_h1": "Your reviews and your website, always up to date.", "sv_p": "We turn your customers' opinions into clear reports and take care of your website so you can focus on your business.", "r_eye": "01 · Reports", "r_h2": "Reports on your customers' reviews", "r_p1": "You'll know what people say about you, what you're doing well and where to improve.", "r_p2": "Every plan adapts to the volume of reviews your business receives.", "tag_ess": "Essential", "tag_pop": "Most popular", "tag_full": "Complete", "pl_basic": "Basic", "r1_d": "To start understanding what your customers think.", "r2_d": "Closer follow-up so you can react in time.", "r3_d": "The full picture and a plan to improve.", "i_month_r": "Monthly report on your reviews", "i_vol": "Adapted to your business's review volume", "i_month": "Monthly report", "i_quart": "Quarterly report", "i_week": "Weekly report", "i_reco": "Personalised recommendations", "per_month": "/ month", "more_info": "I want more information", "w_eye": "02 · Websites", "w_h2": "Website creation and maintenance", "w_p": "Your website built, hosted and protected. Without worrying about the technical side.", "w_ban_e": "No creation cost", "w_ban_h1": "You don't pay to have your website built.", "w_ban_h2": "You pay to keep it perfect, always.", "w_ban_p1": "Creating your website costs nothing.", "w_ban_p2": "A single monthly fee covers your fully working website and all its maintenance.", "w1_d": "Your online presence, ready and always looked after.", "w2_d": "A more complete website with maintenance included.", "wi_host": "Hosting and domain included", "wi_sec": "Security updates", "wi_bk": "Backups", "wi_all": "Everything in Web Impulso", "wi_touch": "1 monthly touch-up included to keep your website always up to date", "w1_n": "No content or design changes included. Any change is quoted separately.", "w2_n": "The monthly touch-up covers small adjustments (text, images, details). If you need more, we quote by hourly rate or a fixed price.", "cta_h2": "Want to know which one suits your business?", "cta_p": "Write to us and we'll advise you, no strings attached.", "cf_email": "Your email", "cf_msg": "Message (optional)", "cf_send": "Send", "cf_note": "Your email app will open with the message ready to send.", "cf_err": "Please enter a valid email.", "lang_name": "English", "fm_name": "Name", "fm_name_s": "What's your name?", "fm_name_ph": "Your full name", "fm_email": "Email", "fm_email_s": "So we can send you your order confirmation and updates."}, "ca": {"nav_how": "Com funciona", "nav_cards": "Targetes", "nav_services": "Serveis", "nav_contact": "Contacta", "h_eyebrow": "Targetes NFC + QR per al teu negoci", "h_title": "Més ressenyes i més seguidors, amb un sol gest.", "h_p": "Els teus clients apropen el mòbil o escanegen el QR i arriben directament a la teva pàgina de ressenyes de Google o al teu perfil d'Instagram. Sense cercar, sense escriure, sense fricció.", "h_btn1": "Veure les targetes", "pick_h2": "Tria la teva targeta", "pick_p": "Cada model està disponible en blanc i negre, i en tres idiomes.", "pick_1": "1 · Per a què", "pick_2": "2 · Color", "pick_3": "3 · Idioma", "pick_4": "4 · Suport", "p_reviews": "Ressenyes de Google", "p_insta": "Seguir a Instagram", "c_black": "Negre", "c_white": "Blanc", "s_no": "Sense suport", "s_yes": "Amb suport", "n_reviews": "Targeta de ressenyes de Google", "n_insta": "Targeta d'Instagram", "cn_black": "negra", "cn_white": "blanca", "ss_no": "sense suport", "ss_yes": "amb suport", "d1": "Xip NFC + codi QR amb l'URL que ens indiquis.", "d2": "Te la lliurem personalitzada i a punt per utilitzar.", "d3": "Mesures: 6,3 cm d'amplada × 9,9 cm d'alçada.", "d_btn": "Demanar aquesta targeta", "how_1t": "Ens dones el teu enllaç", "how_1p": "L'URL de la teva fitxa de Google o del teu perfil d'Instagram. Personalitzem l'NFC i el QR per tu.", "how_2t": "Col·loques la targeta", "how_2a": "Al taulell, a la taula o a la caixa.", "how_2b": "Els teus clients la veuen just quan estan més satisfets.", "how_3t": "Apropen el mòbil", "how_3p": "Un toc o un escaneig i s'obre directament la teva pàgina per deixar la ressenya o seguir-te.", "ct_h2": "Fes que cada client content es converteixi en una ressenya.", "ct_p": "Explica'ns el teu negoci i et preparem les teves targetes Revio. Escriu-nos a", "ct_btn": "Contacta amb Revio", "fm_h2": "Sol·licita les teves targetes", "fm_p": "Omple aquestes dades i preparem les teves targetes Revio.", "fm_addr": "Adreça d'enviament", "fm_addr_s": "On vols rebre les targetes.", "fm_addr_ph": "Carrer, número, codi postal, ciutat i país", "fm_biz": "El teu negoci a Google", "fm_biz_s": "Escriu el nom del teu negoci i selecciona'l a la llista de suggeriments de Google.", "fm_biz_ph": "Cerca el meu negoci a Google", "fm_send": "Enviar sol·licitud", "foot": "© Revio · Targetes NFC i QR per a ressenyes", "sv_eyebrow": "Els nostres serveis", "sv_h1": "Les teves ressenyes i el teu web, sempre al dia.", "sv_p": "Convertim les opinions dels teus clients en informes clars i ens ocupem del teu web perquè tu et centris en el teu negoci.", "r_eye": "01 · Informes", "r_h2": "Informes de les ressenyes dels teus clients", "r_p1": "Sabràs què es diu de tu, què estàs fent bé i on millorar.", "r_p2": "Cada pla s'adapta al volum de ressenyes del teu negoci.", "tag_ess": "Essencial", "tag_pop": "El més triat", "tag_full": "Complet", "pl_basic": "Bàsic", "r1_d": "Per començar a entendre què opinen els teus clients.", "r2_d": "Seguiment més proper per reaccionar a temps.", "r3_d": "La visió completa i un pla per millorar.", "i_month_r": "Informe mensual de les teves ressenyes", "i_vol": "Adaptat al volum de ressenyes del teu negoci", "i_month": "Informe mensual", "i_quart": "Informe trimestral", "i_week": "Informe setmanal", "i_reco": "Recomanacions personalitzades", "per_month": "/ mes", "more_info": "Vull més informació", "w_eye": "02 · Webs", "w_h2": "Creació i manteniment de webs", "w_p": "El teu web creat, allotjat i protegit. Sense preocupar-te de la part tècnica.", "w_ban_e": "Sense cost de creació", "w_ban_h1": "No pagues per crear el teu web.", "w_ban_h2": "Pagues per tenir-lo sempre perfecte.", "w_ban_p1": "Crear el teu web no té cap cost.", "w_ban_p2": "Una única mensualitat inclou el teu web totalment operatiu i tot el seu manteniment.", "w1_d": "La teva presència en línia, a punt i sempre cuidada.", "w2_d": "Un web més complet amb manteniment inclòs.", "wi_host": "Allotjament i domini inclosos", "wi_sec": "Actualitzacions de seguretat", "wi_bk": "Còpies de seguretat (backups)", "wi_all": "Tot el de Web Impulso", "wi_touch": "1 retoc al mes inclòs per mantenir el teu web sempre actualitzat", "w1_n": "Sense canvis de contingut o disseny inclosos. Qualsevol canvi es pressuposta a part.", "w2_n": "El retoc mensual cobreix ajustos petits (textos, imatges, dades). Si en necessites més, ho pressupostem per tarifa horària o preu fix.", "cta_h2": "Vols saber quin encaixa amb el teu negoci?", "cta_p": "Escriu-nos i t'assessorem sense compromís.", "cf_email": "El teu correu", "cf_msg": "Missatge (opcional)", "cf_send": "Enviar", "cf_note": "S'obrirà la teva aplicació de correu amb el missatge a punt per enviar.", "cf_err": "Escriu un correu vàlid.", "lang_name": "Català", "fm_name": "Nom", "fm_name_s": "Com et dius?", "fm_name_ph": "El teu nom i cognoms", "fm_email": "Correu electrònic", "fm_email_s": "Per enviar-te la confirmació i el seguiment de la teva comanda."}};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { product: 'reviews', color: 'black', lang: 'es', stand: 'no', site: this.initSite(), menuOpen: false, orderErr: false }; }
+  setSite(l) { try { localStorage.setItem('revio-lang', l); } catch (e) {} try { document.documentElement.setAttribute('lang', l); } catch (e) {} this.setState({ site: l, menuOpen: false }); }
+  initSite() { let l = 'es'; try { const v = localStorage.getItem('revio-lang'); if (v && TR[v]) l = v; } catch (e) {} return l; }
+  selVals() {
+    const s = this.state; const on = (l) => 'background:' + (s.site === l ? '#F4F1EA' : '#fff') + ';';
+    return { t: TR[s.site], menuOpen: s.menuOpen, toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      isEs: s.site === 'es', isEn: s.site === 'en', isCa: s.site === 'ca',
+      pickEs: () => this.setSite('es'), pickEn: () => this.setSite('en'), pickCa: () => this.setSite('ca'),
+      stEs: on('es'), stEn: on('en'), stCa: on('ca') };
+  }
+  sendOrder() {
+    const g = (i) => ((document.getElementById(i) || {}).value || '').trim();
+    const e = g('email');
+    if (!/^\S+@\S+\.\S+$/.test(e)) { this.setState({ orderErr: true }); return; }
+    this.setState({ orderErr: false });
+    const body = 'Nombre: ' + g('nombre') + '\nEmail: ' + e + '\nDirección de envío: ' + g('direccion') + '\nNegocio: ' + g('negocio');
+    const a = document.createElement('a');
+    a.href = 'mailto:revio.contacto.empresa@gmail.com?subject=' + encodeURIComponent('Solicitud de tarjetas Revio') + '&body=' + encodeURIComponent(body);
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  renderVals() {
+    const s = this.state; const t = TR[s.site];
+    const sty = (on) => on ? 'background:#0B0B0C;color:#fff;border:2px solid #0B0B0C' : 'background:#fff;color:#0B0B0C;border:2px solid #D9D4C7';
+    const mk = (key, list) => list.map((o) => ({ label: o.label, style: sty(s[key] === o.id), pick: () => this.setState({ [key]: o.id }) }));
+    const imgs = {
+      black: { es: './assets/bbc5040c8930524ab1a19c7b44a5db61.jpg', ca: './assets/3ca24e0fc2cf6bd15cfc0eea03c8f979.jpg', en: './assets/94a1973166bffcbd169e54ecfb3da7ae.jpg' },
+      white: { es: './assets/fc3218c6e429f37fc2fd80de99fba2e2.png', ca: './assets/ca332b10b15a8e29be82818b797bf441.png', en: './assets/8eae4ea79c2c57656235188b8981a2c4.png' }
+    };
+    const igImgs = {
+      black: { es: './assets/77425233feae23b82039d55ff0e8bc6b.jpg', en: './assets/f1e3aecb37a2366a52c07981a66b5c7a.jpg', ca: './assets/e248ab697c81234d89af60115dc565ef.jpg' },
+      white: { es: './assets/cef3c574aa852a6d0e53c6d08046a285.jpg', en: './assets/a9ec1e5325088b341a45d86b892c0aea.jpg', ca: './assets/de9447466d98d6bdb873ae1580179c52.jpg' }
+    };
+    const withStand = s.stand === 'yes';
+    const dim = withStand
+      ? { d: 'none', wl: '0', ww: '0', wt: '0', hl: '0', ht: '0', hh: '0' }
+      : { d: 'flex', wl: '31.2%', ww: '37.2%', wt: '89.5%', hl: '71.5%', ht: '12.3%', hh: '73.9%' };
+    const ln = { es: 'Español', en: 'English', ca: 'Català' };
+    const name = s.product === 'reviews' ? t.n_reviews : t.n_insta;
+    return Object.assign(this.selVals(), {
+      orderErr: s.orderErr, sendOrder: () => this.sendOrder(),
+      products: mk('product', [{ id: 'reviews', label: t.p_reviews }, { id: 'instagram', label: t.p_insta }]),
+      colors: mk('color', [{ id: 'black', label: t.c_black }, { id: 'white', label: t.c_white }]),
+      langs: mk('lang', [{ id: 'es', label: ln.es }, { id: 'en', label: ln.en }, { id: 'ca', label: ln.ca }]),
+      stands: mk('stand', [{ id: 'no', label: t.s_no }, { id: 'yes', label: t.s_yes }]),
+      cardImg: withStand ? './assets/735d291f8a9a725a29613af6fe23c560.jpg' : (s.product === 'reviews' ? imgs[s.color][s.lang] : igImgs[s.color][s.lang]),
+      dim: dim,
+      summary: name + ' · ' + (s.color === 'black' ? t.cn_black : t.cn_white) + ' · ' + ln[s.lang] + ' · ' + (withStand ? t.ss_yes : t.ss_no)
+    });
+  }
+}
+</script>
+</body>
+</html>
