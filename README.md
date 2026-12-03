@@ -6,6 +6,7 @@ Anything left out is listed below.
 ## Contents
 
 - `Blog.dc.html`
+- `Dudas.dc.html`
 - `Main.dc.html`
 - `Suscripciones.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
