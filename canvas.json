@@ -5,14 +5,24 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 2300,
-      "title": "Revio · Web",
+      "h": 1800,
+      "title": "Revio · Inicio",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Tarjetas.dc.html",
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 3700,
+      "title": "Revio · Tarjetas",
       "expand": "fill",
       "is_interactive": true
     },
     {
       "file": "Suscripciones.dc.html",
-      "x": 1560,
+      "x": 3120,
       "y": 0,
       "w": 1440,
       "h": 2400,
@@ -22,20 +32,13 @@
     },
     {
       "file": "Dudas.dc.html",
-      "x": 3120,
+      "x": 4680,
       "y": 0,
       "w": 1440,
       "h": 1900,
       "title": "Revio · Dudas frecuentes",
       "expand": "fill",
       "is_interactive": true
-    },
-    {
-      "file": "Blog.dc.html",
-      "x": 4640,
-      "y": 0,
-      "w": 800,
-      "h": 600
     }
   ],
   "launch": {

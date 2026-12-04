@@ -5,10 +5,10 @@ Anything left out is listed below.
 
 ## Contents
 
-- `Blog.dc.html`
 - `Dudas.dc.html`
 - `Main.dc.html`
 - `Suscripciones.dc.html`
+- `Tarjetas.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
 - `assets/` — files uploaded to the design (images, fonts, media)
 - `_runtime/` — what runs the pages in a browser; not part of the design
@@ -25,7 +25,7 @@ file or an imported component, because those files link to `assets/` from a diff
 
 ## Viewing
 
-To view a page, start a local web server in this folder (for example `python3 -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
+To view a page, start a local web server in this folder (for example `python3 -I -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
 
 ## Left out of this export
 
