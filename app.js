@@ -183,3 +183,5 @@ var CONTACT_EMAIL = "revio.contacto.empresa@gmail.com";
 
   applyLang();
 })();
+Paddle.Environment.set("sandbox");
+Paddle.Initialize({ token: "test_abaf4f5ec2a52ff85e5478421d8" });
